@@ -1,0 +1,37 @@
+<div class="container">
+
+  <!-- Calendrier -->
+  <div class="calendrier">
+    <div class="calendrier-header">
+      <button #prevMonthBtn>&lt;</button>
+      <h2 #monthYear></h2>
+      <button #nextMonthBtn>&gt;</button>
+    </div>
+
+    <div class="calendrier-jours-semaine">
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+      <div>Sat</div>
+      <div>Sun</div>
+    </div>
+
+    <div class="calendrier-jours" #calendarDays></div>
+  </div>
+
+  <!-- Section des tâches -->
+  <div class="taches-section">
+    <h3>Tasks for:</h3>
+    <h4 #selectedDateEl>No date selected</h4>
+
+    <ul #taskList></ul>
+
+    <div class="ajout-tache">
+      <input #taskInput type="text" placeholder="New task..." />
+      <button #addTaskBtn>Add Task</button>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,9 @@
+nav a {
+  color: #007bff;   
+  text-decoration: underline;  
+  margin-right: 15px;  
+  cursor: pointer;  
+}
+nav a:hover {
+  color: #0056b3;    
+}

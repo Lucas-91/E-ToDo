@@ -1,0 +1,51 @@
+<div class="container">
+ 
+  <!-- TODO APP -->
+  <div class="todo-app">
+    <h2>Ma To-Do List</h2>
+
+    <div class="row">
+      <input
+        type="text"
+        placeholder="Titre"
+        [(ngModel)]="newTaskTitle"
+        required
+        class="input-field"
+      />
+      <input
+        type="text"
+        placeholder="Description"
+        [(ngModel)]="newTaskDesc"
+        required
+        class="input-field"
+      />
+      <input
+        type="date"
+        [(ngModel)]="newTaskDue"
+        required
+        class="input-field"
+      />
+      <button class="submit-btn" (click)="addTask()">Ajouter</button>
+    </div>
+
+    <!-- LISTE DES TODOS -->
+    <ul id="list-container">
+      <li *ngFor="let task of tasks" (click)="toggleTask(task, $event)">
+        <div class="task-content">
+          <strong>{{ task.title }}</strong> - {{ task.description }}
+          <span class="due-date">({{ task.due_time | date:'shortDate' }})</span>
+          <span class="delete-btn" (click)="deleteTask(task.ID, $event)">×</span>
+        </div>
+      </li>
+    </ul>
+
+    <!-- MESSAGE D'ERREUR -->
+    <div
+      *ngIf="errorMessage"
+      class="error-message"
+      style="color:red; text-align:center; margin-top:10px;"
+    >
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>

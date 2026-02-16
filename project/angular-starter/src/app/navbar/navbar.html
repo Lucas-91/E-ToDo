@@ -1,0 +1,52 @@
+<nav class="navbar-container">
+  <div class="nav">
+    <div class="nav-container">
+      <div id="btn" class="bubble"></div>
+
+      <!-- Liens hors /todo, /profile, /calendar -->
+      <a *ngIf="currentRoute !== '/todo' && currentRoute !== '/profil' && currentRoute !== '/calendar'" routerLink="/login" #linkLogin>Login</a>
+      <a *ngIf="currentRoute !== '/todo' && currentRoute !== '/profil' && currentRoute !== '/calendar'" routerLink="/main" #linkMain>Main</a>
+
+      <!-- Liens uniquement sur /todo -->
+      <a *ngIf="currentRoute === '/todo'" routerLink="/todo" #linkTodo>Todo</a>
+      <a *ngIf="currentRoute === '/todo'" routerLink="/profil" #linkProfil>Profile</a>
+      <a *ngIf="currentRoute === '/todo'" routerLink="/calendar" #linkCalendar>Calendrier</a>
+
+      <!-- Liens uniquement sur /profile ou /calendar -->
+      <a *ngIf="currentRoute === '/profil' || currentRoute === '/calendar'" routerLink="/todo" #linkTodo>Todo</a>
+      <a *ngIf="currentRoute === '/profil' || currentRoute === '/calendar'" routerLink="/profil" #linkProfile>Profile</a>
+      <a *ngIf="currentRoute === '/profil' || currentRoute === '/calendar'" routerLink="/calendar" #linkCalendarPage>Calendrier</a>
+    </div>
+  </div>
+
+  <fieldset class="switcher" c-previous="1">
+    <legend class="switcher__legend">Choose theme</legend>
+    <label class="switcher__option">
+      <input class="switcher__input" type="radio" name="theme" value="light" c-option="1" checked>
+      <svg class="switcher__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36">
+        <path fill="var(--c)" fill-rule="evenodd"
+          d="M18 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
+          clip-rule="evenodd" />
+        <path fill="var(--c)" d="M17 6.038a1 1 0 1 1 2 0v3a1 1 0 0 1-2 0v-3Z" />
+      </svg>
+    </label>
+
+    <label class="switcher__option">
+      <input class="switcher__input" type="radio" name="theme" value="dark" c-option="2">
+      <svg class="switcher__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36">
+        <path fill="var(--c)"
+          d="M12.5 8.473a10.968 10.968 0 0 1 8.785-.97 7.435 7.435 0 0 0-3.737 4.672l-.09.373A7.454 7.454 0 0 0 28.732 20.4a10.97 10.97 0 0 1-5.232 7.125l-.497.27c-5.014 2.566-11.175.916-14.234-3.813l-.295-.483C5.53 18.403 7.13 11.93 12.017 8.77l.483-.297Z" />
+      </svg>
+    </label>
+
+    <label class="switcher__option">
+      <input class="switcher__input" type="radio" name="theme" value="dim" c-option="3">
+      <svg class="switcher__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36">
+        <path fill="var(--c)" d="M5 21a1 1 0 0 1 1-1h24a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z" />
+      </svg>
+    </label>
+
+    <div class="switcher__filter"></div>
+  </fieldset>
+</nav>
+<div class="custom-cursor"></div>

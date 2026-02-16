@@ -1,0 +1,112 @@
+<div class="container">
+
+  <!-- BOUTONS SIGN IN / SIGN UP (centrés) -->
+  <div class="auth-buttons">
+    <button class="btn" (click)="login()">Sign In</button>
+    <button class="btn" id="registerBtn" (click)="register()">Sign Up</button>
+  </div>
+
+  <!-- BLOC PRINCIPAL CONTENANT LES 2 FORMS (animation préservée) -->
+  <div class="form-box">
+
+    <!-- FORM LOGIN -->
+    <div class="login-container" [class.slide-left]="!isLoginMode">
+      <header>Connexion</header>
+
+      <form (submit)="onSubmit(); $event.preventDefault()">
+        <div class="input-box">
+          <input
+            type="email"
+            placeholder="Email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-user"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            placeholder="Password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-lock-alt"></i>
+        </div>
+
+        <div class="input-box">
+          <button type="submit" class="submit">Se connecter</button>
+        </div>
+      </form>
+
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    </div>
+
+    <!-- FORM REGISTER -->
+    <div class="register-container" [class.active]="!isLoginMode">
+      <header>Création de compte</header>
+
+      <form (submit)="onSubmit(); $event.preventDefault()">
+        <div class="input-box">
+          <input
+            type="text"
+            placeholder="First name"
+            [(ngModel)]="regFirstname"
+            name="firstname"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-user"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="text"
+            placeholder="Last name"
+            [(ngModel)]="regLastname"
+            name="lastname"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-user"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="email"
+            placeholder="Email"
+            [(ngModel)]="regEmail"
+            name="email"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-envelope"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            placeholder="Password"
+            [(ngModel)]="regPassword"
+            name="password"
+            required
+            class="input-field"
+          />
+          <i class="bx bx-lock-alt"></i>
+        </div>
+
+        <div class="input-box">
+          <button type="submit" class="submit">Créer mon compte</button>
+        </div>
+      </form>
+
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    </div>
+
+  </div>
+
+</div>

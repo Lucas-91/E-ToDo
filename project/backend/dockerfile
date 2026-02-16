@@ -1,0 +1,23 @@
+# ---- Étape 1 : Node ----
+FROM node:24
+
+WORKDIR /app
+
+# Copier les fichiers de configuration
+COPY package*.json ./
+
+# Installer les dépendances
+RUN npm install --production
+
+# Copier le reste du code
+COPY . .
+
+# Copier les certificats SSL
+# (Déjà dans /ssl donc inutile de changer les chemins)
+# COPY ssl /app/ssl
+
+# Exposer le port HTTPS
+EXPOSE 3000
+
+# Commande pour lancer le backend en HTTPS
+CMD ["node", "src/index.js"]

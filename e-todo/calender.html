@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-R-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier avec Tâches</title>
+    <link rel="stylesheet" href="calender.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="calendrier">
+            <div class="calendrier-header">
+                <button id="prev-month">&lt;</button>
+                <h2 id="month-year"></h2>
+                <button id="next-month">&gt;</button>
+            </div>
+            <div class="calendrier-jours-semaine">
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mer</div>
+                <div>Jeu</div>
+                <div>Ven</div>
+                <div>Sam</div>
+                <div>Dim</div>
+            </div>
+            <div class="calendrier-jours" id="calendar-days">
+                </div>
+        </div>
+
+        <div class="taches-section">
+            <h3>Tâches pour le :</h3>
+            <h4 id="selected-date">Aucune date sélectionnée</h4>
+            <ul id="task-list">
+                </ul>
+            <div class="ajout-tache">
+                <input type="text" id="task-input" placeholder="Nouvelle tâche...">
+                <button id="add-task-btn">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="calender.js"></script>
+</body>
+</html>

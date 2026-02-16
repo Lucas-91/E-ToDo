@@ -1,0 +1,601 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap");
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  background: #efefef;
+}
+
+::selection {
+  background: #efefef;
+  color: #212121;
+  mix-blend-mode: difference;
+}
+
+h1 {
+  font-weight: 900;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #212121;
+  border-bottom-right-radius: 15vw;
+  overflow: hidden;
+}
+
+.video-wrap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-bottom-right-radius: 15vw;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(180deg);
+  position: absolute;
+}
+
+.gradient-overlay {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(33, 33, 33, 0) 0%, #212121 50%);
+  z-index: 1;
+  border-bottom-right-radius: 15vw;
+  pointer-events: none;
+}
+
+/* ===== HERO TITLE ===== */
+.hero-title {
+  font-size: 5vw;
+  font-weight: 900;
+  position: absolute;
+  z-index: 2;
+  mix-blend-mode: difference;
+  color: #efefef;
+  text-align: center;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+}
+
+.animated-words {
+  display: inline-block;
+  position: relative;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.animated-words ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.animated-words li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  color: #00BCD4;
+  font-size: 1em;
+}
+
+.animated-words li.active {
+  opacity: 1;
+}
+
+
+/* ===== CUSTOM CURSOR ===== */
+.custom-cursor {
+  position: fixed;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #00BCD4;
+  transition: transform 350ms ease;
+  transform: translate(-50%, -50%) scale(0.3);
+  z-index: 1000;
+}
+
+.custom-cursor--link {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+/* ===== STICKY NAV ===== */
+.sticky-nav {
+  top: 20px;
+  left: 20px;
+  position: fixed;
+  width: calc(100% - 40px);
+  z-index: 999;
+}
+
+.sticky-nav .logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  z-index: 998;
+}
+
+#takeover-nav {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  left: 0;
+  top: -200%;
+  transition: all 0.5s ease-in-out;
+  z-index: 996;
+}
+
+#takeover-nav.shown {
+  top: 0;
+}
+
+/* ===== CAROUSEL SECTION ===== */
+.carousel {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 0;
+  background: #000 !important;
+}
+
+.carousel {
+  margin-top: -80vh;   /* pull it upward inside the black area */
+  z-index: 10;         /* ensures it appears above the gradient section */
+  position: relative;
+}
+
+.carousel .container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 450px;
+  overflow: visible;
+  border-radius: 20px;
+}
+
+.carousel .slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.carousel .slide .item {
+  width: 200px;
+  height: 250px;
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+  border-radius: 20px;
+  box-shadow: 0 30px 50px #505050;
+  background-position: 50% 50%;
+  background-size: cover;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+.carousel .slide .item:nth-child(1),
+.carousel .slide .item:nth-child(2) {
+  top: 0;
+  left: 0;
+  transform: translate(0, 0);
+  width: 100%;
+  height: 100%;
+}
+
+.carousel .slide .item:nth-child(3) {
+  left: 50%;
+}
+
+.carousel .slide .item:nth-child(4) {
+  left: calc(50% + 220px);
+}
+
+.carousel .slide .item:nth-child(5) {
+  left: calc(50% + 440px);
+}
+
+.carousel .slide .item:nth-child(n + 6) {
+  left: calc(50% + 660px);
+  opacity: 0;
+}
+
+.carousel .item .content {
+  position: absolute;
+  top: 50%;
+  left: 100px;
+  width: 300px;
+  text-align: left;
+  color: #eee;
+  transform: translate(0, -50%);
+  display: none;
+}
+
+.carousel .slide .item:nth-child(2) .content {
+  display: block;
+}
+
+.carousel .content .name {
+  font-size: 40px;
+  text-transform: uppercase;
+  font-weight: bold;
+  opacity: 0;
+  animation: animate 1s ease-in-out 1 forwards;
+}
+
+.carousel .content .des {
+  margin: 10px 0 20px 0;
+  opacity: 0;
+  animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+.carousel .content button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.673);
+  transition: all 0.5s;
+  animation: animate 1s ease-in-out 0.6s 1 forwards;
+}
+
+.carousel .content button:hover {
+  background-color: transparent;
+}
+
+@keyframes animate {
+  from {
+    opacity: 0;
+    transform: translate(0, 100px);
+    filter: blur(33px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0);
+    filter: blur(0);
+  }
+}
+
+/* ===== NAVIGATION BUTTONS ===== */
+.carousel .button {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  bottom: 20px;
+  align-items: center;
+}
+
+.carousel .button button {
+  width: 40px;
+  height: 35px;
+  border-radius: 8px;
+  border: 2px solid #000000bd;
+  margin: 0 5px;
+  background: rgba(255, 255, 255, 0.578);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.carousel .button button:hover {
+  border: 2px solid #ffffffbd;
+  transform: scale(1.1);
+}
+
+.carousel .button button:focus {
+  transform: scale(1.1);
+  background: #ffffff;
+  border: 2px solid #ffffffbd;
+}
+
+.carousel .button button:active {
+  transform: scale(1.02);
+}
+
+/* ===== AUTHOR LINK ===== */
+.carousel .MDJAminDiv {
+  position: fixed;
+  bottom: 5%;
+  left: 2%;
+  z-index: 4444;
+}
+
+.carousel .MDJAminDiv a:hover {
+  color: #000000;
+}
+
+/* ===== IMAGE MOTION ===== */
+.image-motion {
+  position: relative;        
+  width: 100vw;              
+  height: 300vh;             
+  overflow: hidden;
+  border-radius: 0;          
+  transform: none;           
+}
+
+.image-motion picture,
+.image-motion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         
+  object-position: center;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 5rem;
+  left: 0;
+  right: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  font-size: 1.6rem;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.section-gradient,
+.section2 {
+  width: 100vw;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  left: 0;
+  right: 0;
+  transform: none;
+}
+
+.flex-container {
+  position: absolute;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+.flex-slide {
+  flex: 1;
+  cursor: pointer;
+  transition: all 500ms ease;
+}
+
+.flex-slide:hover {
+  flex-grow: 3;
+}
+
+.flex-title {
+  color: #f1f1f1;
+  position: relative;
+  font-size: 6vw;
+  margin: auto;
+  text-align: center;
+  transform: rotate(90deg);
+  top: 15%;
+  transition: all 500ms ease;
+}
+
+.flex-about {
+  opacity: 0;
+  color: #f1f1f1;
+  position: relative;
+  width: 70%;
+  font-size: 2vw;
+  padding: 5%;
+  top: 20%;
+  border: 2px solid #f1f1f1;
+  border-radius: 10px;
+  line-height: 1.3;
+  margin: auto;
+  text-align: left;
+  transition: all 500ms ease;
+}
+
+.home {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/769286/lake-macquarie-71208_1920.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.about {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/769286/beach-2089959_1280.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;  
+}
+
+.work {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/769286/forest-208517_1280.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.contact {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/769286/lake-696098_1920.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.flex-title-home { transform: rotate(90deg); top: 15%; }
+.flex-about-home { opacity: 0; }
+
+
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 7vw;
+  }
+
+  .carousel .container {
+    height: 400px;
+  }
+
+  .carousel .item .content {
+
+    left: 40px;
+    width: 80%;
+  }
+
+  .carousel .content .name {
+    font-size: 32px; 
+  }
+
+  .flex-title {
+    font-size: 8vw;
+  }
+}
+
+@media (max-width: 600px) {
+ 
+  * {
+    cursor: auto;
+  }
+
+  .custom-cursor {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 10vw; 
+    top: 50%;
+  }
+
+  .sticky-nav .logo {
+    width: 180px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .carousel {
+    padding: 40px 0;
+    min-height: 0;
+    margin-top: -15vh; 
+  }
+
+  .carousel .container {
+    height: 300px; 
+    width: 95%; 
+  }
+
+  .carousel .slide .item:nth-child(n + 3) {
+    display: none;
+  }
+
+  .carousel .item .content {
+    left: 5%;
+    width: 90%;
+    top: 60%; 
+  }
+
+  .carousel .content .name {
+    font-size: 24px;
+  }
+
+  .carousel .content .des {
+    font-size: 14px;
+    margin: 5px 0 10px 0;
+  }
+
+  .carousel .button {
+    bottom: 10px; 
+  }
+
+  .flex-container {
+    display: block; 
+    height: auto; 
+  }
+
+  .flex-slide {
+    height: auto;
+    min-height: 250px; 
+    padding: 20px;
+  }
+
+  .flex-title {
+    transform: none; 
+    font-size: 2rem;
+    text-align: left;
+    position: relative;
+    top: 0;
+    margin: 20px 0;
+  }
+
+  .flex-about {
+    opacity: 1; 
+    position: relative;
+    top: 0;
+    width: 100%;
+    font-size: 0.9rem; 
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
+
+  .flex-slide:hover {
+    flex-grow: 1;
+  }
+  .flex-slide:hover .flex-title {
+    transform: none;
+  }
+  .flex-slide:hover .flex-about {
+    opacity: 1;
+  }
+
+  .scroll-down {
+    font-size: 1rem;
+    bottom: 2rem;
+  }
+}
